@@ -119,6 +119,12 @@ var (
 			MarginBackground(appBgColor).
 			MarginLeft(1)
 
+	modelStyle = lipgloss.NewStyle().
+			Foreground(subtextColor).
+			Background(appBgColor).
+			MarginBackground(appBgColor).
+			MarginLeft(1)
+
 	statusWarningStyle = lipgloss.NewStyle().
 				Foreground(lipgloss.Color("#121212")).
 				Background(warningColor).

@@ -37,6 +37,7 @@ type Orchestrator interface {
 	RefreshContextSize(context.Context)
 	MaxTokens() int
 	SupportsVision() bool
+	Model() string
 	QueuedMessages() []string
 }
 

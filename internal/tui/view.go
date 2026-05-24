@@ -152,6 +152,13 @@ func (m *Model) statusBarView() string {
 		hierarchyHint = lipgloss.JoinHorizontal(lipgloss.Left, statusKeyStyle.Render("Tab"), statusTextStyle.Render(" Subagents "))
 	}
 
+	// Model name display
+	modelName := m.Focused.Model()
+	var modelStr string
+	if modelName != "" {
+		modelStr = modelStyle.Render(" " + modelName + " ")
+	}
+
 	// Token count display (after status, before space)
 	maxTokens := m.Focused.MaxTokens()
 	tokenDisplay := fmt.Sprintf(" | %d", s.CumulativeTokenCount)
@@ -159,7 +166,7 @@ func (m *Model) statusBarView() string {
 		pct := (s.CumulativeTokenCount * 100) / maxTokens
 		tokenDisplay = fmt.Sprintf(" | %d/%d (%d%%)", s.CumulativeTokenCount, maxTokens, pct)
 	}
-	tokenStyled := statusKeyStyle.Render(tokenDisplay)
+	tokenStyled := modelStyle.Render(tokenDisplay)
 	hints := lipgloss.JoinHorizontal(lipgloss.Left, hierarchyHint, attachHint, stopKey)
 
 	// Attached files count
@@ -169,7 +176,7 @@ func (m *Model) statusBarView() string {
 	}
 
 	// Truncate status text if it would push hints off-screen
-	fixedWidth := lipgloss.Width(mode) + lipgloss.Width(warning) + lipgloss.Width(tokenStyled) + lipgloss.Width(attachedStr) + lipgloss.Width(hints)
+	fixedWidth := lipgloss.Width(mode) + lipgloss.Width(modelStr) + lipgloss.Width(warning) + lipgloss.Width(tokenStyled) + lipgloss.Width(attachedStr) + lipgloss.Width(hints)
 	maxStatusWidth := w - fixedWidth - 1 // leave at least 1 char of space
 	if maxStatusWidth < 0 {
 		maxStatusWidth = 0
@@ -179,7 +186,7 @@ func (m *Model) statusBarView() string {
 		status = statusTextStyle.Render(statusText)
 	}
 
-	spaceWidth := w - lipgloss.Width(mode) - lipgloss.Width(status) - lipgloss.Width(warning) - lipgloss.Width(tokenStyled) - lipgloss.Width(attachedStr) - lipgloss.Width(hints)
+	spaceWidth := w - lipgloss.Width(mode) - lipgloss.Width(modelStr) - lipgloss.Width(status) - lipgloss.Width(warning) - lipgloss.Width(tokenStyled) - lipgloss.Width(attachedStr) - lipgloss.Width(hints)
 	if spaceWidth < 0 {
 		spaceWidth = 0
 	}
@@ -187,7 +194,7 @@ func (m *Model) statusBarView() string {
 	spaceStyle := lipgloss.NewStyle().Background(appBgColor).MarginBackground(appBgColor)
 	space := spaceStyle.Width(spaceWidth).Render("")
 
-	content := lipgloss.JoinHorizontal(lipgloss.Left, mode, status, warning, tokenStyled, attachedStr, space, hints)
+	content := lipgloss.JoinHorizontal(lipgloss.Left, mode, modelStr, status, warning, tokenStyled, attachedStr, space, hints)
 	return statusBarBaseStyle.Width(w).Render(content)
 }
 

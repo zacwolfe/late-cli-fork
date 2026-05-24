@@ -82,6 +82,12 @@ func (o *BaseOrchestrator) SupportsVision() bool {
 	return o.sess.Client().SupportsVision()
 }
 
+func (o *BaseOrchestrator) Model() string {
+	o.mu.RLock()
+	defer o.mu.RUnlock()
+	return o.sess.Client().Model()
+}
+
 func (o *BaseOrchestrator) RefreshContextSize(ctx context.Context) {
 	o.sess.Client().RefreshContextSize(ctx)
 }

@@ -335,6 +335,12 @@ func (c *Client) SupportsVision() bool {
 	return c.supportsVision
 }
 
+func (c *Client) Model() string {
+	c.mu.RLock()
+	defer c.mu.RUnlock()
+	return c.cfg.Model
+}
+
 func (c *Client) marshalFlattened(req ChatCompletionRequest) ([]byte, error) {
 	// Marshal the request normally first
 	raw, err := json.Marshal(req)
